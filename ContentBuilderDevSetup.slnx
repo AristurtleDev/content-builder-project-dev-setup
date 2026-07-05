@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/external/" />
+  <Folder Name="/external/MonoGame/">
+    <Project Path="external/MonoGame/MonoGame.Framework.Content.Pipeline/MonoGame.Framework.Content.Pipeline.csproj" />
+  </Folder>
+  <Folder Name="/external/MonoGame/MonoGame.Framework/">
+    <Project Path="external/MonoGame/MonoGame.Framework/MonoGame.Framework.Native.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SampleGame/SampleGame.csproj" />
+  </Folder>
+</Solution>

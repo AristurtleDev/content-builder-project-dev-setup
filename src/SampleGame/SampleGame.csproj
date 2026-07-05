@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <TieredCompilation>false</TieredCompilation>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Icon.ico" />
+    <None Remove="Icon.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icon.ico">
+      <LogicalName>Icon.ico</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icon.bmp">
+      <LogicalName>Icon.bmp</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\external\MonoGame\MonoGame.Framework\MonoGame.Framework.Native.csproj" />
+  </ItemGroup>
+  
+  <PropertyGroup>
+    <MonoGamePlatform>DesktopGL</MonoGamePlatform>
+  </PropertyGroup>
+
+  <!-- Since using MonoGame from source, need to manually copy this dll from the
+       build artifacts
+  -->
+  <ItemGroup>
+    <None Include="..\..\external\MonoGame\Artifacts\native\mgruntime\desktopvk\windows\x64\Release\mgruntime.*" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+  <!-- Imports the content builder project target that kicks off the build stuff
+       this is kinda how the MonoGame.Content.Builder.Tasks Nuget worked
+  -->
+  <Import Project="..\SampleGameContentBuilder\BuildContent.targets" />
+
+</Project>
